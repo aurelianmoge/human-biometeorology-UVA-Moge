@@ -1,7 +1,7 @@
 """01_figures.py - the figures of the paper, from the tables of stages 02-07 (no model is refitted here).
 Every temperature axis increases from left to right; colour-blind-safe palette of config.py.
 Output: figures/08_paper/F1_regions_map ... F10_regions_vs_climate (.pdf and .png); copied to the paper's figures/
-folder when PAPER_DIR (default ../../Writings/Paper_Dec4) exists."""
+folder when PAPER_DIR (default ../../Writings/Paper_Dec4/final_paper) exists."""
 import sys, os, json, shutil
 sys.path.insert(0, "2. Scripts/00_setup")
 import numpy as np, pandas as pd, matplotlib
@@ -11,7 +11,7 @@ from config import *
 from threshold_tools import pct, CHI2_95
 
 FD = OUT / "figures" / STAGE; FD.mkdir(parents=True, exist_ok=True)
-PAPER_DIR = Path(os.environ.get("PAPER_DIR", "../../Writings/Paper_Dec4"))
+PAPER_DIR = Path(os.environ.get("PAPER_DIR", "../../Writings/Paper_Dec4/final_paper"))
 INK, INK2, GRID = "#2e3436", "#52514e", "#e6e5e1"
 CA, CB, CC = COL["orange"], COL["blue"], COL["aqua"]         # first group of a pair, second group, third
 plt.rcParams.update({"axes.axisbelow": True, "font.family": "DejaVu Sans", "font.size": 8.5, "axes.spines.top": False, "axes.spines.right": False,

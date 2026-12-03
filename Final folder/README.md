@@ -32,7 +32,7 @@ python3 "2. Scripts/05_onset/01_onset_test.py"   # any single step
 
 `NB` (bootstrap samples, default 200), `NREP` (random splits, default 40) and `NREP_POWER` (power simulation,
 default 30) can be set in the environment for a quick run. `08_paper` copies the figures and the appendix tables to
-the paper's folder (`PAPER_DIR`, default `../../Writings/Paper_Dec4`) when it exists.
+the paper's folder (`PAPER_DIR`, default `../../Writings/Paper_Dec4/final_paper`) when it exists.
 The mortality data are not public (VDH data-use agreement). The public data go to `1. Data/raw/public/`:
 
 | Folder | Source | Used by |

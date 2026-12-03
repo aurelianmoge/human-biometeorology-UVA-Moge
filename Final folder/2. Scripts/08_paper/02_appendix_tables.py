@@ -3,7 +3,7 @@ Output: tables/08_paper/appendix_acclim_tables.tex; copied to the paper's tables
 import sys, os, shutil; sys.path.insert(0, "2. Scripts/00_setup")
 import pandas as pd
 from config import *
-PAPER_DIR = Path(os.environ.get("PAPER_DIR", "../../Writings/Paper_Dec4"))
+PAPER_DIR = Path(os.environ.get("PAPER_DIR", "../../Writings/Paper_Dec4/final_paper"))
 LBL = {"All": "All deaths", "Female": "Women", "Male": "Men", "Black": "Black", "White": "White", "Under50": "Under 50",
        "Age50_74": "50--74", "Age75plus": "75+", "Age75plus-Age50_74": "75+ -- 50--74", "Black-White": "Black -- White", "Female-Male": "Women -- men"}
 f1 = lambda v: f"{v:.1f}".replace("-", "$-$"); f2 = lambda v: f"{v:.2f}".replace("-", "$-$")
