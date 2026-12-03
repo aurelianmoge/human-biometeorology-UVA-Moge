@@ -55,7 +55,7 @@ def read_rows(path):
 
 def main():
     records = []
-    for path in sorted((ROOT / "1. Data/raw").glob("*.xlsx")):
+    for path in sorted(p for p in (ROOT / "1. Data/raw").glob("*.xlsx") if not p.name.startswith("~$")):  # skip Excel lock files
         region = path.name.split(".Final")[0]
         for row_number, source in read_rows(path):
             serial = number(source.get("Date"))

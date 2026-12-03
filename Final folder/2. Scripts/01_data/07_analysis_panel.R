@@ -1,12 +1,12 @@
 # =============================================================================
 # 07_analysis_panel.R - the region-day panel used by every model.
-#   * deaths by margin as extracted (never imputed; ambiguous region-days stay NA);
+#   * deaths by margin as extracted (never imputed; region-days left ambiguous by script 04 stay NA);
 #   * suffix _f = gap-filled weather: Tmin_f, Tmax_f from script 05; Tmean_f = (Tmin_f + Tmax_f) / 2;
 #     DTR_f = Tmax_f - Tmin_f; afternoon temperature, 7 am RH and dew point filled from
 #     the other stations (month-specific calibration) for sensitivity models only;
 #   * calendar terms: year, month, day of week, running day index.
 # Input : 1. Data/derived/regional_panel.csv, weather_filled.csv
-# Output: 1. Data/derived/analysis_panel.rds; 3. Outputs/tables/01_data/panel_audit.csv
+# Output: 1. Data/derived/analysis_panel.rds, analysis_panel.csv (stage 09); 3. Outputs/tables/01_data/panel_audit.csv
 # =============================================================================
 source("2. Scripts/00_setup/config.R")
 STAGE <- "01_data"
@@ -27,6 +27,8 @@ for (v in c("Tafternoon", "RH07", "Td07")) panel <- merge(panel, fill_from_stati
 setorder(panel, Region, Date)
 panel[, `:=`(year = year(Date), month = month(Date), dow = factor(wday(Date)), time = as.numeric(Date - min(Date)) + 1)]
 saveRDS(panel, file.path(DERIVED, "analysis_panel.rds"))
+fwrite(panel[, c("Region", "Date", "year", "month", "dow", "Tmin_f", "Tmax_f", GROUPS), with = FALSE],
+       file.path(DERIVED, "analysis_panel.csv"))                                            # input of the Python stage 09
 
 audit <- panel[, .(days = .N, death_days_observed = sum(!is.na(All)), deaths = sum(All, na.rm = TRUE),
                    Tmin_missing = sum(is.na(Tmin)), Tmin_filled = sum(Tmin_source != "observed")), by = Region]

@@ -1,4 +1,20 @@
+# R and RStudio
+.RData
+.RDataTmp*
+.Rhistory
+.Rproj.user/
+# System and Python
+.DS_Store
+__pycache__/
+*.pyc
+# Working folders outside the paper's pipeline
+Claude/
+Exploration/
+# Data (restricted: VDH data-use agreement) and outputs (rebuilt by the pipeline)
+Final folder/1. Data/
+Final folder/3. Outputs/
 *.csv
 *.parquet
 *.xlsx
-.Rproj.user
+*.rds
+!Final folder/2. Scripts/00_setup/lag_basis_ns21.csv
