@@ -143,17 +143,31 @@ for ax, (pair, title) in zip(axs, [("Age75plus/Age50_74", "a  75+ minus 50–74"
 axs[0].set_ylabel("Difference in T_k (°C)\n> 0: risk level reached at milder cold"); axs[0].legend(fontsize=6.6, loc="upper left")
 save(fig, "F5_Tk_gaps")
 
-# ============ F6. days and deaths by risk level (all deaths) ======================================================
+# ============ F6. days and deaths by risk level: all deaths (a), each group under its own model (b) ===================
 split = read_tab(THRESH, "risk_level_split").set_index("risk")
-fig, ax = plt.subplots(figsize=(4.8, 2.4))
-labs = list(split.index); xx = np.arange(len(labs)); w = .38
+sg = read_tab(THRESH, "risk_level_split_groups")
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.6), gridspec_kw=dict(width_ratios=[1, 1.15]))
+ax = axs[0]; labs = list(split.index); xx = np.arange(len(labs)); w = .38
 ax.bar(xx - w / 2, 100 * split.share_days, w, color=GRID, edgecolor=INK2, lw=.5, label="share of days")
 ax.bar(xx + w / 2, 100 * split.share_an, w, color=CA, label="share of cold-attributable deaths")
 for i in range(len(labs)):
-    ax.text(xx[i] - w / 2, 100 * split.share_days.iloc[i] + 1, f"{split.days_per_year_per_region.iloc[i]:.0f} d/yr", ha="center", fontsize=6.5, color=INK2)
-    ax.text(xx[i] + w / 2, 100 * split.share_an.iloc[i] + 1, f"{100*split.share_an.iloc[i]:.0f}%", ha="center", fontsize=6.5, color=CA)
-ax.set_xticks(xx); ax.set_xticklabels(labs); ax.set_xlabel("Excess risk of death on the day (threshold model, all deaths)"); ax.set_ylabel("%")
-ax.legend(fontsize=7, loc="upper left"); ax.set_title("Where the cold-attributable deaths fall")
+    top = 100 * max(split.share_days.iloc[i], split.share_an.iloc[i])
+    ax.text(xx[i], top + 7, f"{split.days_per_year_per_region.iloc[i]:.0f} d/yr", ha="center", fontsize=6.3, color=INK2)
+    ax.text(xx[i], top + 1.5, f"{100*split.share_an.iloc[i]:.0f}%", ha="center", fontsize=6.3, color=CA, fontweight="bold")
+ax.set_ylim(0, 85); ax.set_xticks(xx); ax.set_xticklabels(labs, fontsize=7); ax.set_xlabel("Excess risk of the day (all-deaths model)"); ax.set_ylabel("%")
+ax.legend(fontsize=6.5, ncol=2, loc="upper center", bbox_to_anchor=(.5, -.28)); ax.set_title("(a) All deaths")
+ax = axs[1]; order = ["All", "Age75plus", "Age50_74", "Under50", "Female", "Male", "Black", "White"]
+cls = ["0–5%", "5–10%", "10–20%", "≥ 20%"]; shades = ["#fde3cf", "#f6b183", "#e07a3a", "#a3410f"]
+for i, gname in enumerate(order):
+    z = sg[sg.group == gname].set_index("risk"); left = 0
+    for c, col in zip(cls, shades):
+        v = 100 * z.loc[c, "share_an"]; ax.barh(i, v, left=left, color=col, edgecolor="white", lw=1, label=c if i == 0 else None); left += v
+    d10 = z.loc[["10–20%", "≥ 20%"], "days_per_year_per_region"].sum()
+    ax.text(101, i, f"{d10:.0f} d/yr ≥10%", va="center", fontsize=6.5, color=INK2)
+ax.set_yticks(range(len(order))); ax.set_yticklabels([LBL[g] for g in order]); ax.invert_yaxis(); ax.set_xlim(0, 100); ax.grid(axis="y", visible=False)
+ax.set_xlabel("Share of the group's cold-attributable deaths (%)"); ax.set_title("(b) Each group, own model")
+ax.legend(fontsize=6.5, ncol=4, loc="upper center", bbox_to_anchor=(.5, -.24), title="excess risk of the day", title_fontsize=6.5)
+fig.tight_layout(w_pad=4)
 save(fig, "F6_risk_level_split")
 
 # ============ F7. DeGuzman et al. in context =======================================================================

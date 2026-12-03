@@ -59,6 +59,7 @@ The mortality data are not public (VDH data-use agreement). The public data go t
 | | `02_mmt_and_significance.R` | MMT and significance threshold by group, 1,000 draws | 4.2, 4.3, Fig. 3 |
 | | `03_attributable_burden.R` | cold- and heat-attributable fractions and rates | 4.2 |
 | | `04_export_curves.R` | pooled curves (MMT- and median-centred), regional MMTs | Fig. 2, 7, 10 |
+| | `05_sensitivity_grid.R` | one-factor-at-a-time sensitivity: seasonal df 4/7/10, lags, Tmean/Tmax/afternoon, bases, no fill, no 2020, no ROA/SHD (outputs from the run of 2 Dec 2026, earlier layout) | 3.1, 5 |
 | 04 thresholds | `01_threshold_model.R` | hockey-stick thresholds by profile likelihood; Cao et al. person-days at risk; random splits (MMT) | 3.2, 4.3 |
 | | `02_risk_level.R` | T5, T10, days at risk by group | 4.5 |
 | | `03_threshold_fits.py` | the same models in Python (checked against R), binned curve, breakpoint sensitivity, onset by age | 4.2, Fig. 2, 4 |
@@ -67,6 +68,7 @@ The mortality data are not public (VDH data-use agreement). The public data go t
 | | `06_group_contrasts.py` | pair tests, T_k for k = 2.5–30% and its onset / slope split | 4.4, Fig. 5 |
 | | `07_power.py` | power to see a true onset shift: own thresholds (Cao) vs the test without a threshold | 4.3 |
 | | `08_threshold_sensitivity.py` | fit, slope and T_k when the threshold moves; days and deaths by risk level | 4.2, 4.5, Fig. 2, 6 |
+| | `09_days_by_group.py` | days and cold deaths by risk level for each group; days flagged for one group only; group rules vs single rule at equal cost | 4.5, Fig. 6b |
 | 05 onset | `01_onset_test.py` | test without a threshold (deciles of the 3-week mean Tmin), 8 specifications | 3.3, 4.4 |
 | | `02_placebo.py` | its calibration on random halves | 3.3 |
 | | `03_regions.py` | region by region, REML pooling | 4.4 |
