@@ -1,14 +1,13 @@
 # Who is vulnerable to cold and heat in Virginia? — analysis code
 
-Code of the research paper *Who is vulnerable to cold and heat in Virginia? Minimum mortality temperatures,
-thresholds and risk levels as lenses on group differences* (A. Moge, EVSC 4340 Human Biometeorology, University of
-Virginia, December 2026).
+Code of the research paper *Who is vulnerable to cold and heat in Virginia? Comparing age, sex and race groups with minimum mortality temperatures,
+thresholds and risk levels* (A. Moge, EVSC 4340 Human Biometeorology, University of Virginia, December 2026).
 
 Data: 984,991 resident deaths in Virginia, 2005–2020 (Virginia Department of Health), in 12 climate regions each
-represented by one weather station (Davis et al. 2023, 2025). Three lenses on the same data: two-stage distributed lag
+represented by one weather station (Davis et al. 2023, 2025). Three views on the same data: two-stage distributed lag
 non-linear models and their minimum mortality temperatures (MMT); a threshold (hockey-stick) model, its risk levels
 T_k and a test without any threshold; and a decomposition of attributable death rates into place, baseline mortality
-and response. Plus an acclimatization analysis (does risk follow absolute temperature or the local climate?).
+and response. We also added an acclimatization analysis (does risk follow absolute temperature or the local climate?).
 
 ## Layout
 
